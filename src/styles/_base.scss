@@ -1,0 +1,38 @@
+$bg-color: #242424;
+
+$text: #fbfbfb;
+$primary: #ff940c;
+$dark: #111111;
+$grey-dk: #1a1a1b;
+$grey-md: #252527;
+$grey-lt: #525254;
+
+button {
+  color: $text;
+  background-color: $primary;
+  padding: 2rem;
+  width: 3rem;
+  height: 3rem;
+
+  font-size: 2rem;
+  border-radius: 5px;
+  display: flex;
+  place-content: center;
+
+  border: none;
+
+  div {
+    display: flex;
+    place-items: center;
+  }
+}
+
+body {
+  background-color: $grey-md;
+  margin: 0;
+  display: grid;
+  //   justify-content: center;
+  //   align-items: center;
+  place-items: center;
+  height: 100vh;
+}
