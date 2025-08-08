@@ -1,0 +1,16 @@
+@use "base" as *;
+
+.screen {
+  color: $text;
+  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+
+  height: 5rem;
+  padding: 0 0.5rem 0.5rem;
+
+  font-size: 2rem;
+
+  background-color: $grey-lt;
+}

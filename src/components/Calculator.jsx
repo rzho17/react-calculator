@@ -4,6 +4,7 @@ import Numbers from "./Numbers";
 import Operators from "./Operators";
 import Clears from "./Clears";
 import MathOps from "./MathOps";
+import Screen from "./Screen";
 import { calculatorButtons } from "../globals/calculator-button-data";
 
 const Calculator = () => {
@@ -11,7 +12,7 @@ const Calculator = () => {
 
   return (
     <div id="calculator">
-      <div className="screen"></div>
+      <Screen />
       <div className="memory-container">
         {memoryList.map((item, i) => {
           return <Button key={i} text={item.text} name={"memory"} />;
