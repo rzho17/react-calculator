@@ -20,7 +20,7 @@ export const calculatorButtons = [
   {
     type: "square",
     className: "square",
-    text: "&#8730;",
+    text: "√",
     value: "Square",
   },
   {

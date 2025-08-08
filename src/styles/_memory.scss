@@ -1,0 +1,11 @@
+@use "base" as *;
+
+.memory-container {
+  display: flex;
+  justify-content: space-between;
+}
+.memory {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1rem;
+}
