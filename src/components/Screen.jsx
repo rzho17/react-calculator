@@ -1,7 +1,7 @@
 import React from "react";
 
-const Screen = () => {
-  return <div className="screen">00000</div>;
+const Screen = ({ num }) => {
+  return <div className="screen">{num}</div>;
 };
 
 export default Screen;
