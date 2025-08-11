@@ -11,6 +11,15 @@
   padding: 0 0.5rem 0.15rem;
 
   font-size: 2rem;
+  letter-spacing: 3px;
 
   background-color: $grey-lt;
+
+  max-width: 16.75rem;
+
+  // overflow: hidden;
+  // text-overflow: clip;
+
+  overflow: hidden;
+  white-space: nowrap;
 }
