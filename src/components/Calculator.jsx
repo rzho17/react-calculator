@@ -36,11 +36,13 @@ const Calculator = () => {
   const storeMem = () => {
     operate();
     setStore(evil(prevNum));
-    setRecall(store);
+    // setRecall(store);
   };
 
   const recallMem = () => {
+    // setCurrentNum(store);
     setCurrentNum((num) => (num += store));
+    setPrevNum((num) => (num += store));
   };
 
   const clearMem = () => {
@@ -52,7 +54,7 @@ const Calculator = () => {
     operate();
 
     setStore((prev) => {
-      const convert = parseInt(prev) + parseInt(currentNum);
+      const convert = parseFloat(prev) + parseInt(currentNum);
       setPrevNum(convert);
 
       return convert.toString();
@@ -105,6 +107,35 @@ const Calculator = () => {
         });
   };
 
+  const checkDecimal = () => {
+    if (currentNum.includes(".")) {
+      return;
+    }
+
+    setCurrentNum((prev) => prev + ".");
+    setPrevNum((prev) => prev + ".");
+  };
+
+  const updatePercent = () => {
+    console.log("hey");
+    setCurrentNum((prev) => (prev / 100).toString());
+    setPrevNum((prev) => (prev / 100).toString());
+  };
+
+  const updateSquare = () => {
+    const num = parseFloat(currentNum);
+
+    if (num < 0) {
+      setCurrentNum("ERROR");
+      return;
+    }
+    const squared = Math.sqrt(num);
+
+    setCurrentNum(squared.toString());
+    setPrevNum(squared.toString());
+    // setPrevNum((prev) => (prev / 100).toString());
+  };
+
   const checkNum = () => {
     const finalChar = currentNum.slice(-1);
 
@@ -119,6 +150,7 @@ const Calculator = () => {
       return updated;
     });
   };
+
   const pushAdd = () => {
     if (!checkNum()) {
       return;
@@ -204,16 +236,9 @@ const Calculator = () => {
     // else user can enter as many zeros
 
     // need to figure out how to see if the next num is zero
-    //
+
     setCurrentNum((prevNum) => (prevNum += num));
     setPrevNum((prevNum) => (prevNum += num));
-    // setCurrentNum((prevNum) => {
-    //   if (prevNum[0] === "0") {
-    //     return num;
-    //   }
-
-    //   return (prevNum += num);
-    // });
   };
 
   return (
@@ -222,9 +247,13 @@ const Calculator = () => {
       <Memory funcs={memOps} />
       <div className="button-container">
         <Clears funcs={clearOps} />
-        <MathOps />
+        <MathOps percent={updatePercent} square={updateSquare} />
         <Operators funcs={numOperators} />
-        <Numbers funcs={updateCurrentNum} sign={signSwitch} />
+        <Numbers
+          funcs={updateCurrentNum}
+          decimal={checkDecimal}
+          sign={signSwitch}
+        />
       </div>
     </div>
   );
