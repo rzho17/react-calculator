@@ -1,4 +1,3 @@
-import React from "react";
 import { calculatorButtons } from "../globals/calculator-button-data";
 
 const MathOps = ({ percent, square }) => {

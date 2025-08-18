@@ -1,10 +1,9 @@
-import React from "react";
 import { calculatorButtons } from "../globals/calculator-button-data";
 import Button from "./button";
 
 const Numbers = ({ funcs, decimal, sign }) => {
   const numbersList = calculatorButtons.slice(9, 19);
-  // const numbersList = calculatorButtons.slice(9, 21);
+
   return (
     <div className="number-container">
       {numbersList.map((num, idx) => {

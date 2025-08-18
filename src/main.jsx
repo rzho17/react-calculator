@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 
 import App from "./App.jsx";
 
+// clears console on reload so i can figure out whats happening in console
 if (import.meta.hot) {
   import.meta.hot.on("vite:beforeUpdate", () => console.clear());
 }

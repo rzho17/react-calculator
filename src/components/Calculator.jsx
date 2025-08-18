@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import Button from "./button";
+import { useEffect, useState } from "react";
 import Numbers from "./Numbers";
 import Operators from "./Operators";
 import Clears from "./Clears";
@@ -16,40 +15,48 @@ const Calculator = () => {
   const finalNumCheckRegex = /^[0-9.+\-*/^()]+$/;
 
   const [store, setStore] = useState("");
-  const [recall, setRecall] = useState("");
-  const [addMem, setAddMem] = useState("");
-  const [subtractMem, setSubtractMem] = useState("");
 
+  // clears the current number
+  // if nothing in current, remove the result expression
   const clear = () => {
+    if (currentNum.length === 0) {
+      setResult("");
+    }
+
     setCurrentNum((prevNum) => prevNum.slice(0, prevNum.length - 1));
     setPrevNum(currentNum.slice(0, prevNum.length - 1));
   };
 
+  // clears all values
   const allClear = () => {
     setCurrentNum("");
     setPrevNum("");
     setExpression("");
+    setResult("");
   };
 
   const clearOps = [allClear, clear];
 
+  // if there is something in current, operate on it
+  // then set it to memory
   const storeMem = () => {
     operate();
     setStore(evil(prevNum));
-    // setRecall(store);
   };
 
+  // takes the current and prev num and adds the stored value to it
   const recallMem = () => {
-    // setCurrentNum(store);
     setCurrentNum((num) => (num += store));
     setPrevNum((num) => (num += store));
   };
 
   const clearMem = () => {
     setStore("");
-    setRecall("");
   };
 
+  // operate if there is something in current
+  // adds the two string values
+  // set prev num and return the converted as string
   const addToMem = () => {
     operate();
 
@@ -61,6 +68,7 @@ const Calculator = () => {
     });
   };
 
+  // same as add just with "-"
   const subToMem = () => {
     operate();
 
@@ -73,11 +81,6 @@ const Calculator = () => {
   };
 
   const memOps = [storeMem, clearMem, recallMem, subToMem, addToMem];
-  // store all values into current num string
-  // evaluate once = press
-  // if not + - / * then do the operation like % on the current num
-  // add that num to the string
-  // ensure multiple operations can't be done in a row
 
   useEffect(() => {
     console.log("This is curr: " + currentNum);
@@ -86,10 +89,11 @@ const Calculator = () => {
     console.log("This is prev: " + prevNum);
   }, [prevNum]);
 
+  // if no num, just return
+  // check the string to see if it includes "-"
+  // if it does remove it
+  // else add it
   const signSwitch = () => {
-    const includes = "-1.23".includes("-");
-    console.log(includes);
-
     if (currentNum.length === 0) {
       return;
     }
@@ -107,6 +111,7 @@ const Calculator = () => {
         });
   };
 
+  // adds a decimal if no decimals are in the current num
   const checkDecimal = () => {
     if (currentNum.includes(".")) {
       return;
@@ -116,12 +121,17 @@ const Calculator = () => {
     setPrevNum((prev) => prev + ".");
   };
 
+  // takes current num and / 100
   const updatePercent = () => {
-    console.log("hey");
-    setCurrentNum((prev) => (prev / 100).toString());
-    setPrevNum((prev) => (prev / 100).toString());
+    setCurrentNum((prev) => {
+      const updated = (parseFloat(prev) / 100).toString();
+      setPrevNum(expression + updated);
+      return updated;
+    });
   };
 
+  // if -1, cant square root
+  // rounds and limits decimal places
   const updateSquare = () => {
     const num = parseFloat(currentNum);
 
@@ -129,19 +139,21 @@ const Calculator = () => {
       setCurrentNum("ERROR");
       return;
     }
-    const squared = Math.sqrt(num);
+    let squared = Number(parseFloat(Math.sqrt(Math.round(num)).toFixed(6)));
 
     setCurrentNum(squared.toString());
-    setPrevNum(squared.toString());
-    // setPrevNum((prev) => (prev / 100).toString());
+    setPrevNum(expression + squared.toString());
   };
 
+  // checks if the last char is a num
+  // if so it will return value
   const checkNum = () => {
     const finalChar = currentNum.slice(-1);
 
     return checkNumRegex.test(finalChar);
   };
 
+  // sets the prev num and expression
   const updatePrevNum = (operator) => {
     setPrevNum((prev) => {
       const updated = prev + operator;
@@ -151,6 +163,10 @@ const Calculator = () => {
     });
   };
 
+  // makes sure the user can't enter multiple expression symbols
+  // adds the symbol operator
+  // clears current num
+  // same for all others
   const pushAdd = () => {
     if (!checkNum()) {
       return;
@@ -158,8 +174,6 @@ const Calculator = () => {
 
     updatePrevNum("+");
     setCurrentNum("");
-
-    // setCurrentNum((num) => (num += "+"));
   };
 
   const pushSubtract = () => {
@@ -169,8 +183,8 @@ const Calculator = () => {
 
     updatePrevNum("-");
     setCurrentNum("");
-    // setCurrentNum((num) => (num += "-"));
   };
+
   const pushMultiply = () => {
     if (!checkNum()) {
       return;
@@ -178,8 +192,8 @@ const Calculator = () => {
 
     updatePrevNum("*");
     setCurrentNum("");
-    // setCurrentNum((num) => (num += "*"));
   };
+
   const pushDivide = () => {
     if (!checkNum()) {
       return;
@@ -187,9 +201,11 @@ const Calculator = () => {
 
     updatePrevNum("/");
     setCurrentNum("");
-    // setCurrentNum((num) => (num += "/"));
   };
 
+  // combiens the previous expression and current num
+  // checks if it is a valid expression using regex
+  // if its valid set the result for all states
   const operate = () => {
     const combinedExp = expression + currentNum;
     const finalCheck = finalNumCheckRegex.test(combinedExp);
@@ -199,18 +215,25 @@ const Calculator = () => {
       return;
     }
 
-    const stringNum = evil(combinedExp).toString();
-    setPrevNum(stringNum);
+    const num = Number(parseFloat(evil(combinedExp)).toFixed(6));
+
+    const stringNum = num.toString();
+
+    setPrevNum((prev) => {
+      setResult(prev);
+      return stringNum;
+    });
     setCurrentNum(stringNum);
-    setResult(stringNum);
+
     setExpression("");
   };
 
+  // evaluates the string function
+  // taken from
+  // https://stackoverflow.com/questions/6479236/calculate-string-value-in-javascript-not-using-eval
   function evil(fn) {
     return new Function("return " + fn)();
   }
-
-  // console.log(evil("0321.1+1"));
 
   const numOperators = [
     pushMultiply,
@@ -220,22 +243,15 @@ const Calculator = () => {
     operate,
   ];
 
+  // updates the curernt num to take the inner value from the buttons
+  // checks to make sure user cant enter 0 before a number or decimal
   const updateCurrentNum = (e) => {
     const { innerText } = e.target;
     const num = innerText;
 
-    if (currentNum[0] === "0" && num === "0") {
-      console.log("hey");
-      // setCurrentNum("");
+    if (currentNum.length === 0 && num === "0") {
       return;
     }
-
-    // if currentNum = 0
-    // prevent user from enter another zero
-    // only when the length is 1
-    // else user can enter as many zeros
-
-    // need to figure out how to see if the next num is zero
 
     setCurrentNum((prevNum) => (prevNum += num));
     setPrevNum((prevNum) => (prevNum += num));
@@ -243,7 +259,11 @@ const Calculator = () => {
 
   return (
     <div id="calculator">
-      <Screen expression={expression} num={currentNum} />
+      <Screen
+        expression={expression}
+        num={currentNum}
+        prevExpression={result}
+      />
       <Memory funcs={memOps} />
       <div className="button-container">
         <Clears funcs={clearOps} />

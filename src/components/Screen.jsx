@@ -1,8 +1,7 @@
-import React from "react";
-
-const Screen = ({ expression, num }) => {
+const Screen = ({ expression, num, prevExpression }) => {
   return (
     <div className="screen">
+      <div className="prev">{prevExpression}</div>
       <span className="'expression">{expression}</span>
       {num}
     </div>

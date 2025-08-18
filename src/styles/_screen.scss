@@ -17,9 +17,15 @@
 
   max-width: 16.75rem;
 
-  // overflow: hidden;
-  // text-overflow: clip;
-
   overflow: hidden;
   white-space: nowrap;
+
+  position: relative;
+
+  .prev {
+    position: absolute;
+    top: 0;
+    font-size: 1.5rem;
+    color: $grey-dk;
+  }
 }
